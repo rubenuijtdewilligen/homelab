@@ -33,3 +33,7 @@ nextcloud.c.rbnu.nl {
 bugsink.c.rbnu.nl {
     reverse_proxy 192.168.1.16:8003
 }
+
+immich.c.rbnu.nl {
+    reverse_proxy 192.168.1.16:2283
+}
