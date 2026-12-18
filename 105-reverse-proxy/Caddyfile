@@ -37,3 +37,7 @@ bugsink.c.rbnu.nl {
 immich.c.rbnu.nl {
     reverse_proxy 192.168.1.16:2283
 }
+
+photobooths.ru-tech.nl, *.photobooths.ru-tech.nl {
+    reverse_proxy 192.168.1.18:3000
+}
