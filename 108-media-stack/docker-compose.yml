@@ -109,6 +109,17 @@ services:
       - ${MEDIA_ROOT}:/media
     networks:
       - media-net
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ}
+      - LOG_LEVEL=info
+    ports:
+      - "8191:8191"
+    networks:
+      - media-net
 
 networks:
   media-net:
