@@ -37,3 +37,41 @@ immich.c.rbnu.nl {
 photobooths.ru-tech.nl, *.photobooths.ru-tech.nl {
     reverse_proxy 192.168.1.18:3000
 }
+
+(lan_only) {
+    @blocked not remote_ip private_ranges
+    respond @blocked "Forbidden" 403
+}
+
+jellyfin.c.rbnu.nl {
+    reverse_proxy 192.168.1.15:8096
+}
+
+seerr.c.rbnu.nl {
+    reverse_proxy 192.168.1.15:5055
+}
+
+radarr.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.15:7878
+}
+
+sonarr.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.15:8989
+}
+
+prowlarr.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.15:9696
+}
+
+bazarr.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.15:6767
+}
+
+qbit.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.15:8082
+}
