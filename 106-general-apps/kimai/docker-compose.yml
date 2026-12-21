@@ -39,7 +39,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          'code=$(curl -s -o /dev/null -w ''%{http_code}'' -H ''Host: kimai.c.rbnu.nl'' http://127.0.0.1:8001/en/login); [ "$code" = "200" ] || [ "$code" = "302" ]',
+          "curl -s -o /dev/null -w '%{http_code}' -H 'Host: kimai.c.rbnu.nl' http://127.0.0.1:8001/en/login | grep -qE '^(200|302)$'",
         ]
       interval: 15s
       timeout: 5s
