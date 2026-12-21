@@ -71,6 +71,7 @@ services:
       - backrest-config:/config
       - backrest-cache:/cache
       - nextcloud-data:/source/nextcloud-html:ro
+      - ./db-dumps:/source/db-dumps:ro
     environment:
       - BACKREST_DATA=/data
       - BACKREST_CONFIG=/config/config.json
