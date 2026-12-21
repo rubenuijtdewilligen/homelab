@@ -76,3 +76,7 @@ qbit.c.rbnu.nl {
 i.rbnu.nl {
     reverse_proxy 192.168.1.16:3004
 }
+
+p.rbnu.nl {
+    reverse_proxy 192.168.1.16:8005
+}
