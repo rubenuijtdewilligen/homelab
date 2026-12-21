@@ -14,6 +14,16 @@ services:
       - ${MEDIA_ROOT}:/media
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:8096/health >/dev/null || wget -q --spider http://127.0.0.1:8096/health || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   seerr:
     image: ghcr.io/seerr-team/seerr:latest
@@ -50,8 +60,21 @@ services:
     volumes:
       - ./data/sonarr:/config
       - ${MEDIA_ROOT}:/media
+    depends_on:
+      qbittorrent:
+        condition: service_healthy
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8989/ | grep -qE '^(200|302)$' || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   radarr:
     image: lscr.io/linuxserver/radarr:latest
@@ -66,8 +89,21 @@ services:
     volumes:
       - ./data/radarr:/config
       - ${MEDIA_ROOT}:/media
+    depends_on:
+      qbittorrent:
+        condition: service_healthy
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:7878/ | grep -qE '^(200|302)$' || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
@@ -81,8 +117,21 @@ services:
       - TZ=${TZ}
     volumes:
       - ./data/prowlarr:/config
+    depends_on:
+      qbittorrent:
+        condition: service_healthy
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9696/ | grep -qE '^(200|302)$' || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
@@ -97,8 +146,21 @@ services:
     volumes:
       - ./data/bazarr:/config
       - ${MEDIA_ROOT}:/media
+    depends_on:
+      qbittorrent:
+        condition: service_healthy
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:6767/ >/dev/null || wget -q --spider http://127.0.0.1:6767/ || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
@@ -118,6 +180,17 @@ services:
       - ${MEDIA_ROOT}:/media
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:8080/ >/dev/null || wget -q --spider http://127.0.0.1:8080/ || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
     container_name: flaresolverr
@@ -129,6 +202,16 @@ services:
       - "8191:8191"
     networks:
       - media-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:8191/ | grep -q 'FlareSolverr is ready!' || wget -qO- http://127.0.0.1:8191/ | grep -q 'FlareSolverr is ready!' || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 networks:
   media-net:
