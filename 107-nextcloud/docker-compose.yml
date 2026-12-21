@@ -10,12 +10,24 @@ services:
       - db-data:/var/lib/postgresql/data
     networks:
       - nextcloud-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextcloud -d nextcloud"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   redis:
     image: redis:alpine
     restart: unless-stopped
     networks:
       - nextcloud-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   nextcloud:
     image: nextcloud:apache
@@ -36,10 +48,18 @@ services:
       - nextcloud-data:/var/www/html
       - ./config/homelab.config.php:/var/www/html/config/homelab.config.php:ro
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     networks:
       - nextcloud-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/status.php || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
 volumes:
   db-data:

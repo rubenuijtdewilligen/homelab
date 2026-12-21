@@ -14,7 +14,18 @@ services:
       WAKAPI_PASSWORD_SALT: ${PASSWORD_SALT}
       WAKAPI_SERVER_PUBLIC_URL: "https://wakapi.c.rbnu.nl"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1:3000/api/health | grep -q 'db=1' || exit 1",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   db:
     image: postgres:17
@@ -25,3 +36,9 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - ./data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wakapi -d wakapi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
