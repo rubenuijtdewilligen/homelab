@@ -80,3 +80,8 @@ i.rbnu.nl {
 p.rbnu.nl {
     reverse_proxy 192.168.1.16:8005
 }
+
+backrest-107.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.14:9898
+}
