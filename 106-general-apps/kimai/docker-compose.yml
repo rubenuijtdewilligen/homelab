@@ -39,7 +39,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "curl -fsSL http://127.0.0.1:80/en/login >/dev/null || curl -fsSL http://127.0.0.1:8001/en/login >/dev/null || exit 1",
+          'code=$(curl -s -o /dev/null -w ''%{http_code}'' -H ''Host: kimai.c.rbnu.nl'' http://127.0.0.1:8001/en/login); [ "$code" = "200" ] || [ "$code" = "302" ]',
         ]
       interval: 15s
       timeout: 5s
