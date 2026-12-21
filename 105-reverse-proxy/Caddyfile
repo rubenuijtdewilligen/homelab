@@ -85,3 +85,7 @@ backrest-107.c.rbnu.nl {
     import lan_only
     reverse_proxy 192.168.1.14:9898
 }
+
+wg.c.rbnu.nl {
+    reverse_proxy 192.168.1.7:10086
+}
