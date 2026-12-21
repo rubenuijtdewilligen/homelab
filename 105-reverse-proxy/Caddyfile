@@ -19,6 +19,7 @@ wakapi.c.rbnu.nl {
 }
 
 nextcloud.c.rbnu.nl {
+    header Strict-Transport-Security "max-age=15552000; includeSubDomains"
     reverse_proxy 192.168.1.14:8080
 }
 

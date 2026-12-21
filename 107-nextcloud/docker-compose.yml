@@ -30,9 +30,11 @@ services:
       - REDIS_HOST=redis
       - OVERWRITEHOST=nextcloud.c.rbnu.nl
       - OVERWRITEPROTOCOL=https
+      - OVERWRITECLIURL=https://nextcloud.c.rbnu.nl
       - TRUSTED_PROXIES=192.168.1.12
     volumes:
       - nextcloud-data:/var/www/html
+      - ./config/homelab.config.php:/var/www/html/config/homelab.config.php:ro
     depends_on:
       - db
       - redis
