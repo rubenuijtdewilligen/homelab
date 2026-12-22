@@ -1,0 +1,12 @@
+- datetime:
+    locale: nl
+    format:
+      dateStyle: full
+      timeStyle: short
+
+- openmeteo:
+    label: Nispen
+    latitude: 51.49
+    longitude: 4.45
+    units: metric
+    cache: 10

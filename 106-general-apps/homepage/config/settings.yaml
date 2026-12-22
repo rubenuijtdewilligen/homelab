@@ -1,0 +1,23 @@
+title: Homepage - c.rbnu.nl
+description: Overzicht & status van diensten
+theme: dark
+color: slate
+headerStyle: underlined
+useEqualHeights: true
+
+layout:
+  Media:
+    style: row
+    columns: 2
+  Cloud, Foto's & Documenten:
+    style: row
+    columns: 3
+  Tools & Delen:
+    style: row
+    columns: 4
+  Downloads & Beheer:
+    style: row
+    columns: 3
+  Infrastructuur & Backups:
+    style: row
+    columns: 2

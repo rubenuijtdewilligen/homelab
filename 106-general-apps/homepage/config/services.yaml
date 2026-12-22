@@ -1,0 +1,132 @@
+- Media:
+    - Jellyfin:
+        href: https://jellyfin.c.rbnu.nl
+        icon: jellyfin.png
+        description: Mediaserver
+        widget:
+          type: jellyfin
+          url: http://192.168.1.15:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: false
+    - Seerr:
+        href: https://seerr.c.rbnu.nl
+        icon: overseerr.png
+        description: Films en series aanvragen
+        widget:
+          type: seerr
+          url: http://192.168.1.15:5055
+          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
+
+- Cloud, Foto's & Documenten:
+    - Nextcloud:
+        href: https://nextcloud.c.rbnu.nl
+        icon: nextcloud.png
+        description: Bestanden & sync
+        widget:
+          type: nextcloud
+          url: http://192.168.1.14:8080
+          username: "{{HOMEPAGE_VAR_NEXTCLOUD_USER}}"
+          password: "{{HOMEPAGE_VAR_NEXTCLOUD_PASS}}"
+          fields: ["activeusers", "numfiles"]
+    - Immich:
+        href: https://immich.c.rbnu.nl
+        icon: immich.png
+        description: Foto's & backups
+        widget:
+          type: immich
+          url: http://192.168.1.16:2283
+          key: "{{HOMEPAGE_VAR_IMMICH_KEY}}"
+          version: 2
+    - Paperless-ngx:
+        href: https://paperless.c.rbnu.nl
+        icon: paperless-ngx.png
+        description: Documentbeheer
+        widget:
+          type: paperlessngx
+          url: http://192.168.1.16:8002
+          key: "{{HOMEPAGE_VAR_PAPERLESS_KEY}}"
+
+- Tools & Delen:
+    - Kimai:
+        href: https://kimai.c.rbnu.nl
+        icon: kimai.png
+        description: Tijdregistratie
+    - Wakapi:
+        href: https://wakapi.c.rbnu.nl
+        icon: wakapi.png
+        description: Code statistieken
+    - Bugsink:
+        href: https://bugsink.c.rbnu.nl
+        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/sizes/webp-160/bugsink.webp
+        description: Error tracking
+    - Zipline:
+        href: https://i.rbnu.nl
+        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/sizes/webp-160/zipline.webp
+        description: Media delen
+    - Pastes:
+        href: https://p.rbnu.nl
+        icon: https://p.rbnu.nl/assets/logo256.png
+        description: Tekst & snippets
+    - ArchiveBox:
+        href: https://archivebox.c.rbnu.nl
+        icon: archivebox.png
+        description: Webarchief
+    - Bento PDF:
+        href: https://pdf.c.rbnu.nl
+        icon: bentopdf.png
+        description: PDF tools
+
+- Downloads & Beheer:
+    - qBittorrent:
+        href: https://qbit.c.rbnu.nl
+        icon: qbittorrent.png
+        description: Downloadclient (LAN)
+        widget:
+          type: qbittorrent
+          url: http://192.168.1.15:8082
+          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+          password: "{{HOMEPAGE_VAR_QBIT_PASS}}"
+    - Sonarr:
+        href: https://sonarr.c.rbnu.nl
+        icon: sonarr.png
+        description: Series (LAN)
+        widget:
+          type: sonarr
+          url: http://192.168.1.15:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+    - Radarr:
+        href: https://radarr.c.rbnu.nl
+        icon: radarr.png
+        description: Films (LAN)
+        widget:
+          type: radarr
+          url: http://192.168.1.15:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+    - Prowlarr:
+        href: https://prowlarr.c.rbnu.nl
+        icon: prowlarr.png
+        description: Indexers (LAN)
+        widget:
+          type: prowlarr
+          url: http://192.168.1.15:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+    - Bazarr:
+        href: https://bazarr.c.rbnu.nl
+        icon: bazarr.png
+        description: Ondertitels (LAN)
+        widget:
+          type: bazarr
+          url: http://192.168.1.15:6767
+          key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
+
+- Infrastructuur & Backups:
+    - WGDashboard:
+        href: https://wg.c.rbnu.nl
+        icon: wireguard.png
+        description: WireGuard VPN
+    - Backrest:
+        href: https://backrest-107.c.rbnu.nl
+        icon: backrest.png
+        description: Nextcloud backups (LAN)
