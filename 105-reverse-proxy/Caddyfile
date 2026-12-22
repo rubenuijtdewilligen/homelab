@@ -93,3 +93,9 @@ wg.c.rbnu.nl {
 home.c.rbnu.nl {
     reverse_proxy 192.168.1.16:3000
 }
+
+pihole.c.rbnu.nl {
+    import lan_only
+    reverse_proxy 192.168.1.13
+    redir / /admin 302
+}
