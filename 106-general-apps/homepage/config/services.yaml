@@ -122,11 +122,42 @@
           key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
 
 - Infrastructuur & Backups:
+    - Uptime Kuma (home):
+        href: https://uptime-kuma.c.rbnu.nl
+        icon: uptime-kuma.png
+        description: Status thuisnetwerk
+        widget:
+          type: uptimekuma
+          url: https://uptime-kuma.c.rbnu.nl
+          slug: home
+    - Uptime Kuma (vps01):
+        href: https://uptime-kuma.s.rbnu.nl
+        icon: uptime-kuma.png
+        description: Status VPS & extern
+        widget:
+          type: uptimekuma
+          url: https://uptime-kuma.s.rbnu.nl
+          slug: vps01
+    - Beszel:
+        href: https://beszel.s.rbnu.nl
+        icon: beszel.png
+        description: Server- & containermetrics
+        widget:
+          type: beszel
+          url: https://beszel.s.rbnu.nl
+          username: "{{HOMEPAGE_VAR_BESZEL_USER}}"
+          password: "{{HOMEPAGE_VAR_BESZEL_PASS}}"
+          version: 2
     - WGDashboard:
         href: https://wg.c.rbnu.nl
         icon: wireguard.png
         description: WireGuard VPN
-    - Backrest:
+    - Backrest (Nextcloud):
         href: https://backrest-107.c.rbnu.nl
         icon: backrest.png
         description: Nextcloud backups (LAN)
+        widget:
+          type: backrest
+          url: https://backrest-107.c.rbnu.nl
+          username: "{{HOMEPAGE_VAR_BACKREST107_USER}}"
+          password: "{{HOMEPAGE_VAR_BACKREST107_PASS}}"
